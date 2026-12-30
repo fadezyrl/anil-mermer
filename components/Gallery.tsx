@@ -164,17 +164,19 @@ export function Gallery() {
               aria-label={label}
               onClick={() => openItem(item)}
             >
-              {src ? (
-                <Image
-                  src={src}
-                  alt={label}
-                  fill
-                  sizes="(max-width: 760px) 50vw, 33vw"
-                  style={{ objectFit: "cover" }}
-                />
-              ) : (
-                label
-              )}
+              <span className="ph-clip">
+                {src ? (
+                  <Image
+                    src={src}
+                    alt={label}
+                    fill
+                    sizes="(max-width: 760px) 50vw, 33vw"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  label
+                )}
+              </span>
             </button>
           );
         })}

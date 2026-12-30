@@ -222,7 +222,7 @@ p {
 }
 
 html.reveal-ready [data-reveal] {
-  transition-property: opacity, transform, clip-path;
+  transition-property: opacity, transform;
   transition-duration: 1.05s;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
@@ -233,7 +233,17 @@ html.reveal-ready [data-reveal="up"]:not([data-revealed]) {
   transform: translateY(22px);
 }
 
-html.reveal-ready [data-reveal="clip"]:not([data-revealed]) {
+.ph-clip {
+  position: absolute;
+  inset: 0;
+}
+
+html.reveal-ready [data-reveal="clip"] .ph-clip {
+  transition: clip-path 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.reveal-ready [data-reveal="clip"]:not([data-revealed]) .ph-clip {
   clip-path: inset(100% 0 0);
 }
 
@@ -256,8 +266,8 @@ html.reveal-ready .services-note[data-reveal][data-revealed] {
 }
 
 html.reveal-ready .gal .ph[data-reveal] {
-  transition-property: opacity, transform, clip-path, filter;
-  transition-duration: 1.15s, 1.15s, 1.25s, 0.4s;
+  transition-property: opacity, transform, filter;
+  transition-duration: 1.15s, 1.15s, 0.4s;
 }
 
 .gal .ph:hover {
@@ -511,7 +521,8 @@ dialog button {
   }
 
   [data-reveal],
-  [data-reveal] img {
+  [data-reveal] img,
+  [data-reveal] .ph-clip {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;

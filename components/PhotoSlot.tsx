@@ -26,6 +26,18 @@ export function PhotoSlot({
   revealDelayMs = 0,
 }: PhotoSlotProps) {
   const classes = ["ph", src ? "has" : "", className].filter(Boolean).join(" ");
+  const media = src ? (
+    <Image
+      src={src}
+      alt={label}
+      fill
+      sizes={sizes}
+      preload={preload}
+      style={{ objectFit: "cover", objectPosition }}
+    />
+  ) : (
+    label
+  );
 
   return (
     <div
@@ -33,18 +45,7 @@ export function PhotoSlot({
       style={{ ...style, ...revealDelay(revealDelayMs) }}
       data-reveal={reveal}
     >
-      {src ? (
-        <Image
-          src={src}
-          alt={label}
-          fill
-          sizes={sizes}
-          preload={preload}
-          style={{ objectFit: "cover", objectPosition }}
-        />
-      ) : (
-        label
-      )}
+      {reveal === "clip" ? <div className="ph-clip">{media}</div> : media}
     </div>
   );
 }

@@ -29,6 +29,8 @@ const SERVICES = [
   {
     tr: "Profesyonel Saç Bakımı",
     en: "Professional Hair Care",
+    priceTr: "4.000 ₺ – 6.000 ₺",
+    priceEn: "4,000 ₺ – 6,000 ₺",
   },
 ] as const;
 

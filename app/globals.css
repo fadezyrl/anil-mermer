@@ -257,10 +257,6 @@ html.reveal-ready [data-reveal="clip"][data-revealed] img {
   transform: scale(1);
 }
 
-html.reveal-ready .artist-note[data-reveal][data-revealed] {
-  opacity: 0.75;
-}
-
 html.reveal-ready .services-note[data-reveal][data-revealed] {
   opacity: 0.78;
 }
@@ -282,7 +278,7 @@ html.reveal-ready .gal .ph[data-reveal] {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 8vw;
-  align-items: center;
+  align-items: start;
 }
 
 .artist .ph {
@@ -295,6 +291,14 @@ blockquote {
   font: italic 400 clamp(1.7rem, 3.4vw, 3rem) / 1.25 var(--font-serif),
     "Cormorant Garamond", serif;
   margin: 36px 0;
+}
+
+.artist-bio p {
+  max-width: 54ch;
+}
+
+.artist-bio p + p {
+  margin-top: 22px;
 }
 
 .salon {
@@ -425,12 +429,6 @@ dialog button {
 .hero-kicker {
   font-size: 1.5rem;
   margin-top: 20px;
-}
-
-.artist-note {
-  margin-top: 20px;
-  font-size: 13px;
-  opacity: 0.75;
 }
 
 .brand {

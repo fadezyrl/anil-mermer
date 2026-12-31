@@ -26,6 +26,10 @@ const SERVICES = [
     priceTr: "2.500 ₺ – 4.500 ₺",
     priceEn: "2,500 ₺ – 4,500 ₺",
   },
+  {
+    tr: "Profesyonel Saç Bakımı",
+    en: "Professional Hair Care",
+  },
 ] as const;
 
 export function ServiceMenu() {
@@ -70,9 +74,11 @@ export function ServiceMenu() {
               <span className="services-name">
                 <Copy tr={item.tr} en={item.en} />
               </span>
-              <span className="services-price">
-                <Copy tr={item.priceTr} en={item.priceEn} />
-              </span>
+              {"priceTr" in item ? (
+                <span className="services-price">
+                  <Copy tr={item.priceTr} en={item.priceEn} />
+                </span>
+              ) : null}
             </li>
           ))}
         </ol>
